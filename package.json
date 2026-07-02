@@ -1,0 +1,9 @@
+{
+	"name": "ccusage-dash",
+	"version": "0.1.0",
+	"private": true,
+	"scripts": {
+		"dev": "bun run server.ts",
+		"test": "bun test"
+	}
+}

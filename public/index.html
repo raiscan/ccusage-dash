@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ccusage dash</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<div class="viz-root">
+	<header class="topbar">
+		<div>
+			<h1>ccusage dash</h1>
+			<p class="subtitle" id="subtitle">Loading usage data…</p>
+		</div>
+		<button id="refresh" class="btn" title="Re-run ccusage and re-read session logs">Refresh</button>
+	</header>
+
+	<div id="error-banner" class="error-banner" hidden></div>
+
+	<nav class="filters" aria-label="Filters">
+		<div class="segmented" role="group" aria-label="Date range" id="range-group">
+			<button data-range="30" class="seg">Last 30 days</button>
+			<button data-range="90" class="seg">Last 90 days</button>
+			<button data-range="all" class="seg selected">All time</button>
+		</div>
+		<div class="chips" id="agent-chips" role="group" aria-label="Agents"></div>
+	</nav>
+
+	<main id="dash" class="dash loading">
+		<section class="tiles" id="tiles"></section>
+
+		<section class="card">
+			<h2>Daily cost by agent</h2>
+			<div class="chart" id="daily-chart"></div>
+			<div class="legend" id="daily-legend"></div>
+			<details><summary>View as table</summary><div class="tablewrap" id="daily-table"></div></details>
+		</section>
+
+		<section class="card">
+			<h2>Daily hotspots</h2>
+			<p class="cardnote">Calendar of daily cost — darker is more expensive</p>
+			<div class="chart" id="calendar"></div>
+			<details><summary>View as table</summary><div class="tablewrap" id="calendar-table"></div></details>
+		</section>
+
+		<div class="two-col">
+			<section class="card">
+				<h2>Hourly rhythm</h2>
+				<p class="cardnote">Tokens by hour of day × weekday (local time, Claude + Codex session logs)</p>
+				<div class="chart" id="punchcard"></div>
+				<details><summary>View as table</summary><div class="tablewrap" id="punchcard-table"></div></details>
+			</section>
+
+			<section class="card">
+				<h2>Cost by model</h2>
+				<div class="chart" id="models"></div>
+				<div class="legend" id="models-legend"></div>
+				<details><summary>View as table</summary><div class="tablewrap" id="models-table"></div></details>
+			</section>
+		</div>
+
+		<section class="card">
+			<h2>Monthly cost by agent</h2>
+			<div class="chart" id="monthly"></div>
+			<div class="legend" id="monthly-legend"></div>
+			<details><summary>View as table</summary><div class="tablewrap" id="monthly-table"></div></details>
+		</section>
+	</main>
+
+	<div id="tooltip" class="tooltip" hidden></div>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
